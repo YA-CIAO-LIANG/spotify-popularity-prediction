@@ -25,15 +25,15 @@ All models use the same songs (`has_lyrics == 1`, 171,096 songs) and the same gr
 
 ## Notebooks
 
-| Notebook | Stage | Content |
-|---|---|---|
-| [01 · Data Cleaning and Splitting](notebooks/01_data_cleaning_midterm.ipynb) | Midterm | Year filter (2009–2025), cleaning, English filter, deduplication, grouped train / validation / test splits, median baseline. Exports the cleaned datasets to `data/`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DECrQtyLA0P8cdfwz72MwgdELeaYDI4l) |
-| [02 · Lyrics Features](notebooks/02_lyrics_features_midterm.ipynb) | Midterm | Ten handcrafted lyrics features, TF-IDF, association with popularity (SQ2). [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/14BkdEDxflcl3RfzPhHp3FKznhIwhb5HI) |
-| [03 · Audio Features](notebooks/03_audio_features_midterm.ipynb) | Midterm | Descriptive statistics of the nine audio features and their correlation with popularity (SQ1). [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1NCNRAbbAJn4792broO-3RIpCL_1obCxy) |
-| [02 · Lyrics Models (final)](notebooks/02_lyrics_models_final.ipynb) | Final | Feature validation, TF-IDF fit on train, lyrics-only models M3a–M3d tuned on validation, export of the lyrics matrix; SQ2 / SQ5 report figures. |
-| [03 · Audio Models (final)](notebooks/03_audio_models_final.ipynb) | Final | Audio-only models M1 (Ridge) and M2 (random forest) tuned on validation; SQ1 associations. |
-| [04 · Combined Models (final)](notebooks/04_combined_models_final.ipynb) | Final | Combined models M4a / M4b, the single test evaluation of all frozen models, bootstrap intervals, and the robustness checks (equal feature count, artist-group split). |
-| [05 · Genre and Audio Features](notebooks/05_genre_and_audio_features.ipynb) | Final | Per-genre correlations, random forests and permutation importance; audio combinations of popular Hip-Hop songs. |
+| Notebook | Content |
+|---|---|
+| [01 · Data Cleaning](notebooks/01_data_cleaning.ipynb) | Year filter (2009–2025), cleaning, English filter, deduplication, grouped train / validation / test splits, median baseline. Exports the cleaned datasets to `data/`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DECrQtyLA0P8cdfwz72MwgdELeaYDI4l) |
+| [02 · Lyrics Models](notebooks/02_lyrics_models.ipynb) | Ten handcrafted lyrics features, TF-IDF fit on train, lyrics-only models M3a–M3d tuned on validation, export of the lyrics matrix; SQ2 / SQ5 report figures. |
+| [03 · Audio Models](notebooks/03_audio_models.ipynb) | Descriptive analysis of the nine audio features, SQ1 associations, audio-only models M1 (Ridge) and M2 (random forest). |
+| [04 · Combined Models](notebooks/04_combined_models.ipynb) | Combined models M4a / M4b, the single test evaluation of all frozen models, bootstrap intervals, and the robustness checks (equal feature count, artist-group split). |
+| [05 · Genre Analysis](notebooks/05_genre_analysis.ipynb) | Per-genre correlations, random forests and permutation importance; audio combinations of popular Hip-Hop songs. |
+
+The midterm versions of the lyrics and audio notebooks are superseded by Notebooks 02 and 03 and remain available in the Git history.
 
 ## How to Run
 
@@ -44,14 +44,14 @@ jupyter notebook
 
 Run the notebooks in this order:
 
-1. **01 · Data Cleaning** (midterm) — downloads the Kaggle data and writes `data/songs_clean.csv` and `data/songs_clean_audio.csv`. On Colab it saves to Google Drive; when running locally, skip the `[COLAB_ONLY]` cells and copy the exported files into `data/`.
-2. **02 · Lyrics Models (final)** — Sections 1–11. If `data/lyrics_features.csv` is missing, Section 2.1 recreates it with the midterm feature code.
-3. **03 · Audio Models (final)**
-4. **04 · Combined Models (final)** — contains the single test evaluation. A guard stops a second test run if a previous one is found in `outputs/`.
-5. **05 · Genre and Audio Features**
-6. **02 · Lyrics Models (final), Section 12** — the SQ2 / SQ5 report figures. This section reads the test predictions written by Notebook 04, so it is skipped with a message until Notebook 04 has run.
+1. **01 · Data Cleaning** — downloads the Kaggle data and writes `data/songs_clean.csv` and `data/songs_clean_audio.csv`. On Colab it saves to Google Drive; when running locally, skip the `[COLAB_ONLY]` cells and copy the exported files into `data/`.
+2. **02 · Lyrics Models** — Sections 1–11. If `data/lyrics_features.csv` is missing, Section 2.1 recreates it with the midterm feature code.
+3. **03 · Audio Models**
+4. **04 · Combined Models** — contains the single test evaluation. A guard stops a second test run if a previous one is found in `outputs/`.
+5. **05 · Genre Analysis**
+6. **02 · Lyrics Models, Section 12** — the SQ2 / SQ5 report figures. This section reads the test predictions written by Notebook 04, so it is skipped with a message until Notebook 04 has run.
 
-The final notebooks locate the project root automatically (the folder containing `requirements.txt` and `notebooks/`), read inputs from `data/`, and write everything to `outputs/`. Every output folder carries a timestamp and earlier outputs are never overwritten; later notebooks read the most recent folder. `RANDOM_STATE = 42` is used throughout.
+Notebooks 02–05 locate the project root automatically (the folder containing `requirements.txt` and `notebooks/`), read inputs from `data/`, and write everything to `outputs/`. Every output folder carries a timestamp and earlier outputs are never overwritten; later notebooks read the most recent folder. `RANDOM_STATE = 42` is used throughout.
 
 ## Dataset
 
@@ -66,21 +66,19 @@ spotify-popularity-prediction/
 ├── data/                         # Created by Notebook 01 (not tracked in Git)
 │   ├── songs_clean.csv
 │   ├── songs_clean_audio.csv
-│   └── lyrics_features.csv       # Created by Notebook 02 (final), Section 2.1, if missing
-├── outputs/                      # Created by the final notebooks (not tracked in Git)
+│   └── lyrics_features.csv       # Created by Notebook 02, Section 2.1, if missing
+├── outputs/                      # Created by Notebooks 02–05 (not tracked in Git)
 │   ├── handoff/                  # Files passed between notebooks
 │   ├── models/                   # Fitted models and manifests
 │   └── figures/
 ├── docs/                         # Proposal, midterm presentation and report
 ├── images/                       # Midterm figures
 ├── notebooks/
-│   ├── 01_data_cleaning_midterm.ipynb
-│   ├── 02_lyrics_features_midterm.ipynb
-│   ├── 03_audio_features_midterm.ipynb
-│   ├── 02_lyrics_models_final.ipynb
-│   ├── 03_audio_models_final.ipynb
-│   ├── 04_combined_models_final.ipynb
-│   └── 05_genre_and_audio_features.ipynb
+│   ├── 01_data_cleaning.ipynb
+│   ├── 02_lyrics_models.ipynb
+│   ├── 03_audio_models.ipynb
+│   ├── 04_combined_models.ipynb
+│   └── 05_genre_analysis.ipynb
 ├── requirements.txt
 └── README.md
 ```
