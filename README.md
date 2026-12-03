@@ -27,7 +27,7 @@ All models use the same songs (`has_lyrics == 1`, 171,096 songs) and the same gr
 
 | Notebook | Content |
 |---|---|
-| [01 · Data Cleaning](notebooks/01_data_cleaning.ipynb) | Year filter (2009–2025), cleaning, English filter, deduplication, grouped train / validation / test splits, median baseline. Exports the cleaned datasets to `data/`. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DECrQtyLA0P8cdfwz72MwgdELeaYDI4l) |
+| [01 · Data Cleaning](notebooks/01_data_cleaning.ipynb) | Year filter (2009–2025), cleaning, English filter, deduplication, grouped train / validation / test splits, median baseline. Exports the cleaned datasets to `data/`. |
 | [02 · Lyrics Models](notebooks/02_lyrics_models.ipynb) | Ten handcrafted lyrics features, TF-IDF fit on train, lyrics-only models M3a–M3d tuned on validation, export of the lyrics matrix; SQ2 / SQ5 report figures. |
 | [03 · Audio Models](notebooks/03_audio_models.ipynb) | Descriptive analysis of the nine audio features, SQ1 associations, audio-only models M1 (Ridge) and M2 (random forest). |
 | [04 · Combined Models](notebooks/04_combined_models.ipynb) | Combined models M4a / M4b, the single test evaluation of all frozen models, bootstrap intervals, and the robustness checks (equal feature count, artist-group split). |
@@ -37,6 +37,8 @@ The midterm versions of the lyrics and audio notebooks are superseded by Noteboo
 
 ## How to Run
 
+The notebooks are committed with the outputs of a full local run, so results and figures can be viewed on GitHub without running them.
+
 ```bash
 pip install -r requirements.txt
 jupyter notebook
@@ -44,7 +46,7 @@ jupyter notebook
 
 Run the notebooks in this order:
 
-1. **01 · Data Cleaning** — downloads the Kaggle data and writes `data/songs_clean.csv` and `data/songs_clean_audio.csv`. On Colab it saves to Google Drive; when running locally, skip the `[COLAB_ONLY]` cells and copy the exported files into `data/`.
+1. **01 · Data Cleaning** — downloads the Kaggle data and writes `data/songs_clean.csv` and `data/songs_clean_audio.csv`. Skip the `[COLAB_ONLY]` cells when running locally and make sure the exported files are in `data/`.
 2. **02 · Lyrics Models** — Sections 1–11. If `data/lyrics_features.csv` is missing, Section 2.1 recreates it with the midterm feature code.
 3. **03 · Audio Models**
 4. **04 · Combined Models** — contains the single test evaluation. A guard stops a second test run if a previous one is found in `outputs/`.
@@ -82,7 +84,3 @@ spotify-popularity-prediction/
 ├── requirements.txt
 └── README.md
 ```
-
-## Team
-
-Ya-Ciao Liang (lyrics) and Tsai-pei Yu (audio and genre analysis).
