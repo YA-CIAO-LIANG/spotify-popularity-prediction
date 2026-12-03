@@ -7,6 +7,8 @@ IS 507 Final Project (Team 13). This project asks which source carries more info
 - [Project Proposal (PDF)](docs/IS507_Team13_Spotify_Popularity_Audio_Lyrics_Proposal.pdf)
 - [Midterm Presentation (PDF)](docs/IS507_Team13_Spotify_Midterm_presentation.pdf)
 - [Midterm Report (Word)](docs/Spotify_IS507_Midterm_English_v3_corrected.docx)
+- [Final Presentation (PDF)](docs/IS507_Team13_Final_Presentation.pdf)
+- [Final Report (PDF)](docs/IS507_Team13_Final_Report.pdf)
 
 ## Main Results (Test set, 25,665 songs)
 
@@ -73,7 +75,7 @@ spotify-popularity-prediction/
 │   ├── handoff/                  # Files passed between notebooks
 │   ├── models/                   # Fitted models and manifests
 │   └── figures/
-├── docs/                         # Proposal, midterm presentation and report
+├── docs/                         # Proposal, midterm and final presentations and reports
 ├── images/                       # Midterm figures
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb
