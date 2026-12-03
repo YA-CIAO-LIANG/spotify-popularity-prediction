@@ -11,6 +11,7 @@ statsmodels
 # Visualization
 matplotlib
 seaborn
+jinja2           # pandas DataFrame.style tables in Notebook 05
 
 # Text / NLP
 nltk             # VADER sentiment (vader_lexicon)
